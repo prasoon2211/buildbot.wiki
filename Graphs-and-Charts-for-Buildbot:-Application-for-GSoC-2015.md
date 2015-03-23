@@ -104,8 +104,8 @@ I've briefly read the Eight documentation for steps and also ran a git diff on t
 The metrics module itself is relatively unchanged, going from Eight to Nine. As such, we should just be able to copy all the work from Nine (including tests and documentation) and put it in Eight.
 As such, I think that once the project is implemented for Nine, it can be ported to Eight without too much hassle although I cannot begin to provide an estimate for how long it will take. I have made concessions in the timeline for this, nevertheless.
 
-### Timeline
-Here's a week-by-week division of tasks. Also, before any work starts, I will, during the community bonding period (27th Apr - 25th May) work with my mentor to finalise any small details that might remain. I'll also read extensively the documentations of Buildbot, InfluxDB and Grafana.
+### Timeline/Schedule
+Here's a week-by-week division of tasks (mentioned under tasks heading). Also, before any work starts, I will, during the community bonding period (27th Apr - 25th May) work with my mentor to finalise any small details that might remain. I'll also read extensively the documentations of Buildbot, InfluxDB and Grafana.
 
 
 | Week                             | Work to be done                                                                                                                                                                                                                                          |
@@ -122,10 +122,49 @@ Here's a week-by-week division of tasks. Also, before any work starts, I will, d
 | Week 6 (June 28 - July 5) | Set up a local Grafana instance to work with influxDB. Also, write documentation for setting up Grafana with apache.|
 | Week 7 (July 6 - July 13) | Modify the frontend to include links to the Grafana instance.
 | Week 8 (July 13 - July 19) | At this point, the project is nearly done. I'll take this week to deploy the project for Buildbot master and fix any bugs that are encountered.
-| Week 9 and 10 (July 20 - August 9) | Port to Eight (See the heading 'Porting to Eight'):
+| Week 9 and 10 (July 20 - August 9) | Port to Eight (See the heading 'Porting to Eight') [1]
 | | 1) Port Metrics in 2-3 days along with tests.
 | | 2) Port updated Steps as well as the `MeasureShellCommand` with tests.
 | | 3) Test deployment for Buildbot master.
 | Week 11 and 12 (August 10 - August 21) | Buffer Time for any unexpected eventualities. Also, use this time to polish code and make it meet Buildbot coding standards.
 | __Final evaluation__ | All project goals (except maybe porting) finished. Also, a working instance deployed for buildbot master.
 
+[1] :  I realize that two weeks might be too little time for porting. That said, I would like to mention again that porting is a stretch goal - it might not finish entirely during the summer itself.
+
+> *How much time can you devote to your work on Buildbot on a daily basis? Do you have another summer job or other obligations?*
+
+I can devote 7-8 hours on average everyday excluding weekends when I'll work less (3-4 hours). I don't have any summer internships lined up. I will however be relatively occupied during 26th May - 29th May.
+
+> *Do you have any other time commitments over the summer?*
+
+Except for some light travelling (during which time I'll still work) for a week in July, I will be free for the rest of the summer. One more thing to note is that my classes will resume around 21st July (by which time most of the work will be done) so I'll be able to work somewhat less after that. I have, however, made my timeline keeping this in mind.
+
+### Experience
+
+I have been working with Python as my primary language for the last three years. I believe that I know it quite well. Seeing as this project is almost entirely in Python, I am certain that this past experience with Python will come in quite handy. I am also comfortable with JavaScript (though I don't know it as well as Python) which will be part of this project towards the end, when I have to modify the frontend to include links to the Grafana instance.
+
+I have previously worked on both open source and closed source projects, both mostly in Python.
+
+I've contributed code to a couple of open-source projects before. Chief among those is SymPy[1] in which I participated as a student in last year's summer of code (GSoC 2013)[2]. This project went well. I've contributed to mercurial [3],  Servo (Mozilla's new browser engine in Rust) [4], Joomla [5], WordPress [6], Django[7], SimpleCV[8], django-browserid [9], sugarlabs [10]. I also participated as a GSoC 2014 student for sugarlabs [11] which didn't go quite as well as my first GSoC - the project was rather small and I completed it successfully but it never got deployed because I never got the web hosting required for this project (required to run a docker container).
+
+My closed source work consists of three Python/Django applications made for my college's intranet network - one is small used goods buying/selling online market, another is a college-wide website for reporting lost/found items and the third is a response portal for taking student responses about faculty and courses. This work I've done as part a [campus group](https://www.facebook.com/IMGIITRoorkee) that makes [several web application](https://www.facebook.com/IMGIITRoorkee/photos_stream?tab=photos_stream) for the residents of our college campus. We've also made our institute's [main website](http://www.iitr.ac.in/). I cannot provide code to this work however, since it is closed source and belongs to the institute.
+
+My GitHub profile : [@prasoon2211](https://github.com/prasoon2211)
+
+I am studying Applied Mathematics in [Indian Institute of Technology, Roorkee](iitr.ac.in). I am doing pretty okay here.
+
+Links:
+[1]: Some important patches: [One](https://github.com/sympy/sympy/pull/1746/files), [Two](https://github.com/sympy/sympy/pull/1726/files), [Three](https://github.com/sympy/sympy/pull/1798/files), [Four](https://github.com/sympy/sympy/pull/1714/files)
+[2]: [Majority of code](https://github.com/prasoon2211/sympy/blob/vector/sympy/vector/vector.py), [Official link](https://www.google-melange.com/gsoc/project/google/gsoc2013/prasoon2211/4819709220356096)
+[3]: [One](http://mercurial.808500.n3.nabble.com/PATCH-push-do-not-require-force-to-push-bookmarked-head-issue2372-td4006087.html), [Two](http://mercurial.808500.n3.nabble.com/PATCH-record-user-u-now-works-with-record-when-ui-username-not-set-issue3857-td4005979.html), [Three](http://mercurial.808500.n3.nabble.com/PATCH-debuginstall-display-warning-when-multiple-installs-are-present-issue4141-td4006273.html), [Merged Patch](http://selenic.com/hg/rev/a765611e06dc)
+[4]: [Merged PR](https://github.com/servo/servo/pull/3387)
+[5]: [Several PRs](https://github.com/joomla/joomla-cms/pulls?q=is%3Apr+author%3Aprasoon2211+is%3Aclosed)
+[6] : [One](https://core.trac.wordpress.org/ticket/28486), [Two](https://core.trac.wordpress.org/ticket/31183)
+[7]: [Django, Patch](https://github.com/django/django/pull/2082/files)
+[8]: [One](https://github.com/sightmachine/simplecv-js/commit/a696ff6b454bba42f282017789c413c8f962bc16), [Two](https://github.com/sightmachine/simplecv-js/commit/98ab243f5587fd7053f37cd672aa301c3e79b8fc), [Three](https://github.com/sightmachine/simplecv-js/commit/b1646bb0a7870af6cb275729a2fd55ddda5f50b9), [Four](https://github.com/sightmachine/simplecv-js/pull/61/files)
+[9]: [django-browserid, Patch](https://github.com/mozilla/django-browserid/commit/bc284f7502fcd91cd9b102deb2b0c7407997b8f4)
+[10]: [One](https://github.com/sugarlabs/sugar/commit/dc104f5768867b9ff18b5ac0749420104327d780), [Two](https://github.com/sugarlabs/sugar/pull/259)
+[11]: [Official link](https://www.google-melange.com/gsoc/project/details/google/gsoc2014/prasoon2211/5650716672655360)
+
+### Demonstration
+I am planning to add a Buildbot instance to Django (I'm not affiliated with it but I've worked a lot with it) hosted on AWS. I'll probably run both the master and slave on the same system. I'll link the public URL here once it's done.
