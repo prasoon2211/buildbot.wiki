@@ -77,7 +77,7 @@ The project will consist of the following tasks. Note that theses are also logic
 	Then, storage is as simple as making a call to [influxDB Python API](https://github.com/influxdb/influxdb-python).
 	
 - Here's a simple diagram that illustrates the flow of data:
-	![Data flow diagram](http://picpaste.com/pics/Screen_Shot_2015-03-22_at_11.59.10_pm-CACqEW0i.1427049052.png)
+	![Data flow diagram](images/flow.png)
 
 #### Documentation
 This project will require a lot of documentation to be usable. As such, here are the topics for which I'll provide documentation:
