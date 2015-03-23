@@ -1,3 +1,5 @@
+# Graphs and Chart for Buildbot
+
 ## Personal Details
 
 - Name : Prasoon Shukla
@@ -77,7 +79,7 @@ The project will consist of the following tasks. Note that theses are also logic
 	Then, storage is as simple as making a call to [influxDB Python API](https://github.com/influxdb/influxdb-python).
 	
 - Here's a simple diagram that illustrates the flow of data:
-	![Data flow diagram](images/flow.png)
+	![Data flow diagram](https://raw.githubusercontent.com/wiki/prasoon2211/buildbot/images/flow.png)
 
 #### Documentation
 This project will require a lot of documentation to be usable. As such, here are the topics for which I'll provide documentation:
@@ -97,20 +99,33 @@ Also, we'll need tests to confirm that Steps after modification are working prop
 
 #### Porting to Eight
 
-This is purely a stretch goal. If things
+First thing I'd like to say is that this is purely a stretch goal. If there's enough time towards the end, the implementation is possible. That said, here are my thoughts on the porting:
+I've briefly read the Eight documentation for steps and also ran a git diff on the `master/buildbot/steps/`. From this, I gather that the underlying architecture does not change for Steps. So, in Eight, as well as in Nine, Steps capture data and feed it to `setProperty` of build. So, we can update Steps in Eight - just as we do for Nine - and have the Steps pass the captured values to metrics module (as I've mentioned under the Tasks heading above).
+The metrics module itself is relatively unchanged, going from Eight to Nine. As such, we should just be able to copy all the work from Nine (including tests and documentation) and put it in Eight.
+As such, I think that once the project is implemented for Nine, it can be ported to Eight without too much hassle although I cannot begin to provide an estimate for how long it will take. I have made concessions in the timeline for this, nevertheless.
 
 ### Timeline
 Here's a week-by-week division of tasks. Also, before any work starts, I will, during the community bonding period (27th Apr - 25th May) work with my mentor to finalise any small details that might remain. I'll also read extensively the documentations of Buildbot, InfluxDB and Grafana.
 
 
 | Week                             | Work to be done                                                                                                                                                                                                                                          |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Weeks 1 and 2 (May 25 - June 7)  | Work on implementing new Metric Events and updating old MetricEvents to work with influxDB. Write tests.                                                                                                                                                 |
-| Weeks 3 and 4 (June 8 - June 21) | Update all existing Steps to be able to make calls into the metrics module middleware for feeding build statistics to influxDB. Write tests.                                                                                                             |
-| Weeks 5 (June 22 - June 29)      | Write documentation for the work done until now.                                                                                                                                                                                                         |
+| -------------------------------- | ---------------------------------
+| Week 1 (May 25 - May 31)  | Work on implementing new Metric Events and updating old MetricEvents to work with influxDB. Write tests.                                                                                                                                                
+| Weeks 2 and 3 (June 1 - June 14) | Update all existing Steps to be able to make calls into the metrics module middleware for feeding build statistics to influxDB. Write tests.                                                                                                             
+| Week 4 (June 15 - June 21) | Implement `MeasureShellCommand` for capturing arbitrary statistics. Write tests.
+| Week 5 (June 22 - June 28)      | Write documentation for the work done until now.                                                                                                                                                                                                         
 | __Midterm Evaluation__           | *Milestones*: 
 |  | 1) Metrics module can now interface with influxDB to store data.
 |  | 2) Steps can store gathered statistics in influxDB via the metrics module middleware.
-|  | 3) Documentation as well as tests have been written for the work done until now.    |
-| Hello | asd |
+|  | 3) `MeasureShellCommand` implemented that can be used for gathering arbitrary statistics.
+|  | 4) Documentation as well as tests have been written for the work done until now.
+| Week 6 (June 28 - July 5) | Set up a local Grafana instance to work with influxDB. Also, write documentation for setting up Grafana with apache.|
+| Week 7 (July 6 - July 13) | Modify the frontend to include links to the Grafana instance.
+| Week 8 (July 13 - July 19) | At this point, the project is nearly done. I'll take this week to deploy the project for Buildbot master and fix any bugs that are encountered.
+| Week 9 and 10 (July 20 - August 9) | Port to Eight (See the heading 'Porting to Eight'):
+| | 1) Port Metrics in 2-3 days along with tests.
+| | 2) Port updated Steps as well as the `MeasureShellCommand` with tests.
+| | 3) Test deployment for Buildbot master.
+| Week 11 and 12 (August 10 - August 21) | Buffer Time for any unexpected eventualities. Also, use this time to polish code and make it meet Buildbot coding standards.
+| __Final evaluation__ | All project goals (except maybe porting) finished. Also, a working instance deployed for buildbot master.
 
